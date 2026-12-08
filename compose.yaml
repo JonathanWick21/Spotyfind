@@ -1,0 +1,17 @@
+services:
+  db:
+    image: 'postgis/postgis:17-3.5'
+    container_name: spotyfind-db
+    labels:
+      org.springframework.boot.service-connection: postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - '${DB_PORT}:5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
