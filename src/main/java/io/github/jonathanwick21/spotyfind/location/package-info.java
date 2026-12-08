@@ -1,7 +1,7 @@
 /**
  * Localización de los usuarios
  * <p>
- * Detecta la ubicación del usuario mientras esté activada la aplicación
+ * Recibe la ubicación del usuario, la valida, y guarda la última posición conocida.
  */
 
 package io.github.jonathanwick21.spotyfind.location;
