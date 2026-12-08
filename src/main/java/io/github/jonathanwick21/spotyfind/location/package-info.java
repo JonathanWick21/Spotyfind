@@ -4,4 +4,4 @@
  * Detecta la ubicación del usuario mientras use esté activada la aplicación
  */
 
-package io.github.Jonathanwick21.spotyfind.location;
+package io.github.jonathanwick21.spotyfind.location;

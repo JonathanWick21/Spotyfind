@@ -6,4 +6,4 @@
  * estaba escuchando uno en la lista del otro. Sin revelar quien era.
  */
 
-package io.github.Jonathanwick21.spotyfind.encounter;
+package io.github.jonathanwick21.spotyfind.encounter;

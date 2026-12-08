@@ -4,4 +4,4 @@
  * Se gestiona la información del usuario, localización, música sonando y playlist.
  */
 
-package io.github.Jonathanwick21.spotyfind.user;
+package io.github.jonathanwick21.spotyfind.user;

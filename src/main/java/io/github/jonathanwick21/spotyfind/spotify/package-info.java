@@ -5,4 +5,4 @@
  * recibir la musica que estan escuchando y exportar la playlist a spotify
  */
 
-package io.github.Jonathanwick21.spotyfind.spotify;
+package io.github.jonathanwick21.spotyfind.spotify;
