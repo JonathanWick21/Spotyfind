@@ -1,4 +1,4 @@
-package io.github.Jonathanwick21temp.spotyfind;
+package io.github.Jonathanwick21.spotyfind;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
