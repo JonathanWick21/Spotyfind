@@ -7,3 +7,9 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+  sql:
+    init:
+      mode: always
+logging:
+  level:
+    org.springframework.jdbc.core.JdbcTemplate: DEBUG
