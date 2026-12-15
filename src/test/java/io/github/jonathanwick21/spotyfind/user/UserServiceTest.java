@@ -68,7 +68,7 @@ public class UserServiceTest {
         assertThat(result.getDisplayName()).isEqualTo("New Name");
         assertThat(result.getLastLoginAt()).isAfter(oldDate);
 
-        verify(userRepository.save(existing));
+        verify(userRepository).save(existing);
     }
 
     @Test
