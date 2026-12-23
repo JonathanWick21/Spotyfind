@@ -14,7 +14,9 @@ spring:
             client-secret: ${SPOTIFY_CLIENT_SECRET}
             authorization-grant-type: authorization_code
             redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
-            scope: user-read-currently-playing
+            scope:
+              - user-read-currently-playing
+              - user-read-recently-played
         provider:
           spotify:
             authorization-uri: https://accounts.spotify.com/authorize
