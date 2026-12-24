@@ -22,7 +22,7 @@ public class ListeningService {
     }
 
     @Transactional
-    public void updateNowPlaying(User user, CurrentlyPlayingResponse response) {
+    public void updateNowPlaying(User user, SpotifyTrack track, boolean isPlaying) {
 
         Instant now = Instant.now();
 
@@ -34,15 +34,14 @@ public class ListeningService {
                     return newNowPlaying;
                 });
 
-        SpotifyTrack item = response.item();
         userNowPlaying.setUpdatedAt(now);
-        userNowPlaying.setTrackId(item.id());
-        userNowPlaying.setTrackName(item.name());
+        userNowPlaying.setTrackId(track.id());
+        userNowPlaying.setTrackName(track.name());
         //Guarda todos los artistas de la lista en un solo string separado por comas
-        userNowPlaying.setArtists(item.artists().stream()
+        userNowPlaying.setArtists(track.artists().stream()
                 .map(SpotifyArtist::name)
                 .collect(Collectors.joining(", ")));
-        userNowPlaying.setPlaying(response.isPlaying());
+        userNowPlaying.setPlaying(isPlaying);
 
         nowPlayingRepository.save(userNowPlaying);
 
