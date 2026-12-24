@@ -21,4 +21,11 @@ public class DebugController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.noContent().build());
     }
+
+    @GetMapping("/api/debug/last-played")
+    public ResponseEntity<SpotifyTrack> lastPlayed(@AuthenticationPrincipal OAuth2User user) {
+        return spotifyClient.getLastPlayedTrack(user.getName())
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.noContent().build());
+    }
 }

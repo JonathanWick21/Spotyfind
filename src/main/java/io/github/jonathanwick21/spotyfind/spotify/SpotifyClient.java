@@ -15,11 +15,11 @@ public class SpotifyClient {
 
     private static final String CLIENT_REGISTRATION_ID = "spotify";
 
-    private final RestClient spotifyRestclient;
+    private final RestClient spotifyRestClient;
     private final OAuth2AuthorizedClientManager authorizedClientManager;
 
-    public SpotifyClient(RestClient spotifyResclient, OAuth2AuthorizedClientManager authorizedClientManager) {
-        this.spotifyRestclient = spotifyResclient;
+    public SpotifyClient(RestClient spotifyRestClient, OAuth2AuthorizedClientManager authorizedClientManager) {
+        this.spotifyRestClient = spotifyRestClient;
         this.authorizedClientManager = authorizedClientManager;
     }
 
@@ -27,7 +27,7 @@ public class SpotifyClient {
 
         String accessToken = getAccessToken(spotifyId);
 
-        ResponseEntity<CurrentlyPlayingResponse> response = spotifyRestclient.get()
+        ResponseEntity<CurrentlyPlayingResponse> response = spotifyRestClient.get()
                 .uri("/me/player/currently-playing")
                 .headers(headers -> headers.setBearerAuth(accessToken))
                 .retrieve()
@@ -44,6 +44,27 @@ public class SpotifyClient {
 
         return Optional.of(body);
 
+    }
+
+    public Optional<SpotifyTrack> getLastPlayedTrack(String spotifyId) {
+        String accessToken = getAccessToken(spotifyId);
+
+        RecentlyPlayedResponse body = spotifyRestClient.get()
+                .uri(uriBuilder -> uriBuilder
+                        .path("/me/player/recently-played")
+                        .queryParam("limit", 1)
+                        .build())
+                .headers(httpHeaders -> httpHeaders.setBearerAuth(accessToken))
+                .retrieve()
+                .body(RecentlyPlayedResponse.class);
+
+        if (body == null || body.items() == null){
+            return Optional.empty();
+        }
+
+        return body.items().stream()
+                .findFirst()
+                .map(PlayHistoryItem::track);
     }
 
 
