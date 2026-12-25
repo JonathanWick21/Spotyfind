@@ -1,5 +1,9 @@
 package io.github.jonathanwick21.spotyfind.spotify;
 
+import io.github.jonathanwick21.spotyfind.listening.SharedTrack;
+import io.github.jonathanwick21.spotyfind.listening.TrackSharingService;
+import io.github.jonathanwick21.spotyfind.user.User;
+import io.github.jonathanwick21.spotyfind.user.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
@@ -9,22 +13,18 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class DebugController {
 
-    private final SpotifyClient spotifyClient;
+    private final UserService userService;
+    private final TrackSharingService trackSharingService;
 
-    public DebugController(SpotifyClient spotifyClient) {
-        this.spotifyClient = spotifyClient;
+    public DebugController(UserService userService, TrackSharingService trackSharingService) {
+        this.userService = userService;
+        this.trackSharingService = trackSharingService;
     }
 
-    @GetMapping("/api/debug/now-playing")
-    public ResponseEntity<CurrentlyPlayingResponse> nowPlaying(@AuthenticationPrincipal OAuth2User user) {
-        return spotifyClient.getCurrentlyPlaying(user.getName())
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.noContent().build());
-    }
-
-    @GetMapping("/api/debug/last-played")
-    public ResponseEntity<SpotifyTrack> lastPlayed(@AuthenticationPrincipal OAuth2User user) {
-        return spotifyClient.getLastPlayedTrack(user.getName())
+    @GetMapping("/api/debug/track-to-share")
+    public ResponseEntity<SharedTrack> trackToShare(@AuthenticationPrincipal OAuth2User principal){
+        User user = userService.getUser(principal.getName());
+        return trackSharingService.getTrackToShare(user)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.noContent().build());
     }

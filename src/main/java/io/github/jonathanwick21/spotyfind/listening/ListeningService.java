@@ -38,9 +38,7 @@ public class ListeningService {
         userNowPlaying.setTrackId(track.id());
         userNowPlaying.setTrackName(track.name());
         //Guarda todos los artistas de la lista en un solo string separado por comas
-        userNowPlaying.setArtists(track.artists().stream()
-                .map(SpotifyArtist::name)
-                .collect(Collectors.joining(", ")));
+        userNowPlaying.setArtists(track.artistsNames());
         userNowPlaying.setPlaying(isPlaying);
 
         nowPlayingRepository.save(userNowPlaying);
@@ -58,6 +56,14 @@ public class ListeningService {
                     nowPlaying.setUpdatedAt(Instant.now());
                     nowPlayingRepository.save(nowPlaying);
                 });
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<SharedTrack> getLastStoredTrack(User user){
+
+        return nowPlayingRepository.findByUserId(user.getId())
+                .map(SharedTrack::from);
+
     }
 
 }
