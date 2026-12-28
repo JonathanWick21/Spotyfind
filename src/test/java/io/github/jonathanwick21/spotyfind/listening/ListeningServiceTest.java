@@ -1,6 +1,5 @@
 package io.github.jonathanwick21.spotyfind.listening;
 
-import io.github.jonathanwick21.spotyfind.spotify.CurrentlyPlayingResponse;
 import io.github.jonathanwick21.spotyfind.spotify.SpotifyArtist;
 import io.github.jonathanwick21.spotyfind.spotify.SpotifyTrack;
 import io.github.jonathanwick21.spotyfind.user.User;
