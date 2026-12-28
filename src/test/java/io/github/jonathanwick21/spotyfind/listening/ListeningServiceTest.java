@@ -1,6 +1,5 @@
 package io.github.jonathanwick21.spotyfind.listening;
 
-import io.github.jonathanwick21.spotyfind.spotify.CurrentlyPlayingResponse;
 import io.github.jonathanwick21.spotyfind.spotify.SpotifyArtist;
 import io.github.jonathanwick21.spotyfind.spotify.SpotifyTrack;
 import io.github.jonathanwick21.spotyfind.user.User;
@@ -42,17 +41,14 @@ public class ListeningServiceTest {
         //Given
         when(nowPlayingRepository.findByUserId(1L)).thenReturn(Optional.empty());
 
-        CurrentlyPlayingResponse response = new CurrentlyPlayingResponse(
-                true,
-                "track",
+        SpotifyTrack track =
                 new SpotifyTrack("track1", "Under Pressure", List.of(
                         new SpotifyArtist("Queen"),
                         new SpotifyArtist("David Bowie")
-                ))
-        );
+                ));
 
         //When
-        listeningService.updateNowPlaying(user, response);
+        listeningService.updateNowPlaying(user, track, true);
 
         //Then
         ArgumentCaptor<NowPlaying> captor = ArgumentCaptor.forClass(NowPlaying.class);
@@ -82,19 +78,16 @@ public class ListeningServiceTest {
         existing.setTrackId("track1");
 
 
-        CurrentlyPlayingResponse response = new CurrentlyPlayingResponse(
-                true,
-                "track",
+        SpotifyTrack track =
                 new SpotifyTrack("track2", "Under Pressure", List.of(
                         new SpotifyArtist("Queen"),
                         new SpotifyArtist("David Bowie")
-                ))
-        );
+                ));
 
         when(nowPlayingRepository.findByUserId(1L)).thenReturn(Optional.of(existing));
 
         //When
-        listeningService.updateNowPlaying(user, response);
+        listeningService.updateNowPlaying(user, track, true);
 
         //Then
         assertThat(existing.getTrackId()).isEqualTo("track2");
