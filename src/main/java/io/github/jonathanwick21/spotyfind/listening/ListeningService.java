@@ -1,8 +1,6 @@
 package io.github.jonathanwick21.spotyfind.listening;
 
 
-import io.github.jonathanwick21.spotyfind.spotify.CurrentlyPlayingResponse;
-import io.github.jonathanwick21.spotyfind.spotify.SpotifyArtist;
 import io.github.jonathanwick21.spotyfind.spotify.SpotifyTrack;
 import io.github.jonathanwick21.spotyfind.user.User;
 import org.springframework.stereotype.Service;
@@ -10,7 +8,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 public class ListeningService {

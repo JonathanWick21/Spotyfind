@@ -38,12 +38,11 @@ public class UserService {
         return UserResponse.from(getUser(spotifyId));
     }
 
-    //Temporal, para pruebas
     @Transactional(readOnly = true)
     public User getUser(String spotifyId){
 
         return userRepository.findBySpotifyId(spotifyId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+                .orElseThrow(() -> new UserNotFoundException(spotifyId));
 
     }
 
