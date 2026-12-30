@@ -79,9 +79,7 @@ public class UserServiceTest {
 
         //WHEN + THEN
         assertThatThrownBy(() -> userService.getUserBySpotifyId("noexiste"))
-                .isInstanceOf(ResponseStatusException.class)
-                .hasFieldOrPropertyWithValue("statusCode", HttpStatus.NOT_FOUND);
-
+                .isInstanceOf(UserNotFoundException.class);
     }
 
 }
