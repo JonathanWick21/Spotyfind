@@ -11,3 +11,6 @@ CREATE TABLE IF NOT EXISTS oauth2_authorized_client (
     created_at timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL,
     PRIMARY KEY (client_registration_id, principal_name)
 );
+
+CREATE INDEX IF NOT EXISTS idx_user_location_coordinates
+    ON user_location USING GIST (coordinates);
