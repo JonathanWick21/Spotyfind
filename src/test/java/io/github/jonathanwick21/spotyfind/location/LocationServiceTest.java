@@ -29,7 +29,7 @@ public class LocationServiceTest {
     private LocationService locationService;
 
     private User user;
-    Instant oldDate = Instant.parse("2025-01-01T10:00:00Z");
+    private Instant oldDate = Instant.parse("2025-01-01T10:00:00Z");
     private static final GeometryFactory GEOMETRY_FACTORY =
             new GeometryFactory(new PrecisionModel(), 4326);
 
