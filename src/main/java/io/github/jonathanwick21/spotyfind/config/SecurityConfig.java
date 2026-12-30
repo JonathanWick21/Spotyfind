@@ -19,7 +19,10 @@ public class SecurityConfig {
                         .anyRequest().authenticated())
                 .oauth2Login(oauth -> oauth
                         .userInfoEndpoint(userInfo -> userInfo
-                                .userService(spotifyOAuth2UserService)));
+                                .userService(spotifyOAuth2UserService)))
+                //TODO (Sprint 5): CSRF desactivado en /api/** para pruebas en local
+                //Con la sesion por cookie, /api/** es vulnerable a CSRF. Se resuelve a pasar a token bearers en movil
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**"));
         return http.build();
     }
 
